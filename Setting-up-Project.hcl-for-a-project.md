@@ -6,6 +6,7 @@ It should have a name similar to this: `ctj_project.hcl - last updated 2022-07-2
 
 After it's used by the ops team, it should be deleted from the ops team members local machine.
 
+## Project.hcl template
 ```hcl
 locals {
   // General Variables
