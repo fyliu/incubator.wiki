@@ -1,5 +1,3 @@
-### Documentation
-
 The following documentation is a comprehensive list of steps to deploy incubator. The documentation includes:
 1. Software Installation Instructions 
 2. Instructions to set up Incubator environment
