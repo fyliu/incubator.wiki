@@ -29,7 +29,7 @@ locals {
   }
 
   // Container variables
-  container_image   = "035866691871.dkr.ecr.us-west-2.amazonaws.com/civictechjobs-fullstack-stage:latest" 
+  container_image   = "1234567.dkr.ecr.us-west-2.amazonaws.com/civictechjobs-fullstack-stage:latest" 
   desired_count     = 1
   container_port    = 8000 // should match server used by application 
   container_memory  = 512
