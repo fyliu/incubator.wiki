@@ -59,7 +59,6 @@
 - [resource aws_launch_configuration & bastion | line 10]( https://github.com/hackforla/incubator/blob/main/terraform-modules/bastion/asg.tf)
 ## [cloudwatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
 -  [resource aws cloudwatch log group & cwlogs | line 74 ](https://github.com/hackforla/incubator/blob/main/terraform-modules/service/task_definition.tf) 
-#### Unsorted
 ### [aws_service_discovery](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html) 
 - [resource aws_service_discovery_service & sd_service| line 1]( https://github.com/hackforla/incubator/blob/main/terraform-modules/redis/service_discovery.tf)
 - [resource aws_service_discovery_private_dns_namespace & this | line 1 ]( https://github.com/hackforla/incubator/blob/main/terraform-modules/private-dns/main.tf)
