@@ -1,3 +1,5 @@
+if you click on the name of a resource, it will take you to a related AWS documentation page 
+if you click on the resource references, it will take you to the following references in the code
 ### [ECS](https://docs.aws.amazon.com/AmazonECS/latest/userguide/getting-started.html)
 - [resource aws ecs task definition & task | line 58](https://github.com/hackforla/incubator/blob/main/terraform-modules/service/task_definition.tf) 
 - [resource aws ecs service & fargate        | line 1](https://github.com/hackforla/incubator/blob/main/terraform-modules/service/fargate.tf)  
