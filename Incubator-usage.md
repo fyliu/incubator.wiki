@@ -99,7 +99,7 @@ git clone https://github.com/hackforla/incubator
 This is a file with sensitive database information. Do **NOT** commit this file to git for the public to view. 
 
 ```
-echo 'incubator/rds.hcl` >> .gitignore
+echo 'incubator/rds.hcl' >> .gitignore
 ```
 
 One will obtain a `rds.hcl` file from administrators, and it will be placed in the `/incubator` directory. 
