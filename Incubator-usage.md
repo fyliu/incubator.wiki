@@ -1,9 +1,10 @@
 The following documentation is a comprehensive list of steps to deploy incubator. The documentation includes:
+
 1. [Software Installation Instructions](#installation-instructions)
-2. Instructions to set up Incubator environment
-3. Project HCL template
-4. Using Terragrunt to deploy to Incubator
-5. Starting your own incubator
+1. Instructions to set up Incubator environment
+1. Project HCL template
+1. Using Terragrunt to deploy to Incubator
+1. Starting your own incubator
 
 ## Installation Instructions
 
@@ -20,7 +21,6 @@ aws --version
 # Example output
 # aws-cli/2.13.38 Python/3.11.6 Windows/10 exe/AMD64 prompt/off
 ```
-
 
 ### 2. Setting up the AWS CLI with Hack for LA credentials
 
@@ -50,16 +50,20 @@ aws sts --profile hfla-example get-caller-identity
 ```
 
 https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html
+
 ### 3. Installing Terraform
+
 The latest Terraform won't apply for incubator applications, instead Terraform version `0.15.1` needs to be installed. This assumes a package manager like [Homebrew](https://brew.sh/) is installed.
 
 #### Homebrew (OSX/Linux)
+
 ```
 brew update
 brew install terraform@0.15.1
 ```
 
 #### Apt-get (Linux)
+
 ```
 sudo apt-get update
 sudo apt-get install terraform=0.15.1
@@ -76,6 +80,7 @@ on linux_amd64
 ### 4. Installing Terragrunt
 
 #### Homebrew (OSX/Linux)
+
 https://terragrunt.gruntwork.io/docs/getting-started/install/
 
 ```
@@ -84,21 +89,26 @@ brew install terragrunt
 ```
 
 Confirm installation with `terragrunt --version`
+
 ```sh
 terragrunt --version
 terragrunt version v0.32.1
 ```
 
 ## Setting up Incubator environment
+
 For the incubator environment, one should have their aws credentials, terraform, and terragrunt setup.
 
 ### 1.) Clone the repo
+
 Clone the incubator repo from here https://github.com/hackforla/incubator using preferred method.
+
 ```sh
 git clone https://github.com/hackforla/incubator
 ```
 
 ### 2.) Obtain the `rds.hcl` file from administrators
+
 This is a file with sensitive database information. Do **NOT** commit this file to git for the public to view.
 
 ```
@@ -115,8 +125,8 @@ export AWS_PROFILE=<named-profile-used-for-hfla>
 
 After this one should be able to deploy to the incubator with Terragrunt.
 
-
 ## Project HCL
+
 Every project will own their own `project.hcl` file, in their devops 1password vault.
 
 When they want to do deployment with it, the team's ops delegate will share it with the vault "Ops-project hcl files"
@@ -126,6 +136,7 @@ It should have a name similar to this: `ctj_project.hcl - last updated 2022-07-2
 After it's used by the ops team, it should be deleted from the ops team members local machine.
 
 ## Project.hcl template
+
 ```hcl
 locals {
   // General Variables
@@ -188,6 +199,7 @@ terragrunt apply
 After `apply` one can examine AWS ECS console for activity.
 
 To remove application from AWS ECS:
+
 ```console
 terragrunt destroy
 ```
@@ -195,26 +207,31 @@ terragrunt destroy
 ## Requirements for setting your own Incubator
 
 1. AWS access/credentials
+
     - It's recommended to have Administrator access to ensure proper permissions
     - [Documentation](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html)
 
-2. Binaries
+1. Binaries
+
     - [Terraform >=v0.14](https://www.terraform.io/downloads.html)
     - [Terragrunt](https://terragrunt.gruntwork.io/docs/getting-started/install/)
 
-3. Hosted Zone in AWS Route53 via 2 methods
+1. Hosted Zone in AWS Route53 via 2 methods
+
     - Have a domain registered in AWS
         - [Register a new domain](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-register.html)
         - [Transfer domain registration to Route53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-transfer-to-route-53.html)
     - [Configure Route53 as your DNS service](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html)
 
-4. Terraform State and Lock files requires pre-created resources [Documentation](https://www.terraform.io/docs/language/settings/backends/s3.html)
+1. Terraform State and Lock files requires pre-created resources [Documentation](https://www.terraform.io/docs/language/settings/backends/s3.html)
+
     - S3 Bucket for storing state file
     - DynamoDB Table for storing lock files (recommended default: terraform-locks)
     - see examples folder for how to properly set
 
-5. Database Credentials for RDS Database, create file in
-`REPO_ROOT/incubator/rds.hcl`
+1. Database Credentials for RDS Database, create file in
+    `REPO_ROOT/incubator/rds.hcl`
+
 ```
 locals {
   db_username="postgres"
@@ -223,13 +240,16 @@ locals {
 ```
 
 #### Users
+
 - [AWS IAM spreadsheet](https://docs.google.com/spreadsheets/d/1m9n-KdT2NqIShYFnPlgmIv8Wjh0L5sGFsm4se3hYBEw/)
+
 #### Incubator Hosting
+
 - Documentation can be found in the incubator repository [installation-instructions/documentation](https://github.com/hackforla/incubator/tree/installation-instructions/documentation) directory
-  - Topics
-    * Adding-Project.md
-    * Deploying-With-Incubator.md
-    * Getting-Started.md
-    * Installation-Instructions.md
-    * Known_Common_Errors.md
-    * Setting-Up-Incubator-Environment.md
+    - Topics
+        - Adding-Project.md
+        - Deploying-With-Incubator.md
+        - Getting-Started.md
+        - Installation-Instructions.md
+        - Known_Common_Errors.md
+        - Setting-Up-Incubator-Environment.md
