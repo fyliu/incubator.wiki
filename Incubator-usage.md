@@ -10,7 +10,7 @@ The following documentation is a comprehensive list of steps to deploy incubator
 
 Deploying with the Incubator requires:
 
-### 1. Installing AWS CLI version 2
+### Installing AWS CLI version 2
 
 Find your corresponding platform [here](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html) and make sure to install CLI Version 2.
 
@@ -22,36 +22,37 @@ aws --version
 # aws-cli/2.13.38 Python/3.11.6 Windows/10 exe/AMD64 prompt/off
 ```
 
-### 2. Setting up the AWS CLI with Hack for LA credentials
+### Setting up the AWS CLI with Hack for LA credentials
 
-Access keys should be given to you by administrators in order to use with `aws configure`. This command will setup a default  profile, but best practices would to configure a named profile.
+Create an access key in the AWS website to use with `aws configure`. Click your username drop down in the top right and then select security credentials which will take you to the right spot to create an access key for your user.
 
-Named profiles will setup different profiles for AWS to distinguish credentials. One's AWS account may already have other aws credentials from previous AWS projects and works, so a default profile won't suffice. With `--profile`, make sure to switch to the right named profile by adding `--profile <profile name>` at the end of aws commands.
+This command will setup a default profile, but the best practice is to configure a named profile with `--profile`. Named profiles will setup different profiles for AWS to distinguish credentials. One's AWS account may already have other aws credentials from previous AWS projects and works, so a default profile won't suffice. With `--profile`, make sure to switch to the right named profile by adding `--profile <profile name>` at the end of aws commands.
 
 ```sh
 aws configure --profile hfla-example
 
-//response
-AWS Access Key ID [None]: <insert access key id>
-AWS Secret Access Key [None]: <insert secret accesskey>
-Default Region Name [None]: us-west-2
-Default output format [None]: <press Enter for a default output>
+#response
+#AWS Access Key ID [None]: <insert access key id>
+#AWS Secret Access Key [None]: <insert secret accesskey>
+#Default Region Name [None]: us-west-2
+#Default output format [None]: <press Enter for a default output>
 ```
 
 Afterwards, verify with `aws sts --profile hfla-example get-caller-identity`
 
 ```sh
 aws sts --profile hfla-example get-caller-identity
-{
-    "UserId": "ABCDEFGH12345",
-    "Account": "1234567891011",
-    "Arn": "arn:aws:iam::1234568791011:user/user@email.com"
-}
+
+#{
+#    "UserId": "ABCDEFGH12345",
+#    "Account": "1234567891011",
+#    "Arn": "arn:aws:iam::1234568791011:user/user@email.com"
+#}
 ```
 
 https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html
 
-### 3. Installing Terraform
+### Installing Terraform
 
 The latest Terraform won't apply for incubator applications, instead Terraform version `0.15.1` needs to be installed. This assumes a package manager like [Homebrew](https://brew.sh/) is installed.
 
@@ -77,7 +78,7 @@ Terraform v0.15.1
 on linux_amd64
 ```
 
-### 4. Installing Terragrunt
+### Installing Terragrunt
 
 #### Homebrew (OSX/Linux)
 
