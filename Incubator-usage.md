@@ -1,29 +1,32 @@
 The following documentation is a comprehensive list of steps to deploy incubator. The documentation includes:
-1. Software Installation Instructions 
+1. [Software Installation Instructions](#installation-instructions)
 2. Instructions to set up Incubator environment
 3. Project HCL template
 4. Using Terragrunt to deploy to Incubator
 5. Starting your own incubator
 
 ## Installation Instructions
+
 Deploying with the Incubator requires:
 
 ### 1. Installing AWS CLI version 2
-Find your corresponding platform here
-https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html and make sure to install CLI Version 2. 
 
-Confirm aws installation with `which aws`. 
+Find your corresponding platform [here](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html) and make sure to install CLI Version 2.
+
+Confirm aws installation with `aws --version`.
 
 ```sh
-which aws
-/usr/local/bin
+aws --version
+# Example output
+# aws-cli/2.13.38 Python/3.11.6 Windows/10 exe/AMD64 prompt/off
 ```
 
 
-### 2. Setting up the AWS CLI with Hack for LA credentials 
-Access keys should be given to you by administrators in order to use with `aws configure`. This command will setup a default  profile, but best practices would to configure a named profile. 
+### 2. Setting up the AWS CLI with Hack for LA credentials
 
-Named profiles will setup different profiles for AWS to distinguish credentials. One's AWS account may already have other aws credentials from previous AWS projects and works, so a default profile won't suffice. With `--profile`, make sure to switch to the right named profile by adding `--profile <profile name>` at the end of aws commands. 
+Access keys should be given to you by administrators in order to use with `aws configure`. This command will setup a default  profile, but best practices would to configure a named profile.
+
+Named profiles will setup different profiles for AWS to distinguish credentials. One's AWS account may already have other aws credentials from previous AWS projects and works, so a default profile won't suffice. With `--profile`, make sure to switch to the right named profile by adding `--profile <profile name>` at the end of aws commands.
 
 ```sh
 aws configure --profile hfla-example
@@ -48,13 +51,13 @@ aws sts --profile hfla-example get-caller-identity
 
 https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html
 ### 3. Installing Terraform
-The latest Terraform won't apply for incubator applications, instead Terraform version `0.15.1` needs to be installed. This assumes a package manager like [Homebrew](https://brew.sh/) is installed. 
+The latest Terraform won't apply for incubator applications, instead Terraform version `0.15.1` needs to be installed. This assumes a package manager like [Homebrew](https://brew.sh/) is installed.
 
 #### Homebrew (OSX/Linux)
 ```
 brew update
 brew install terraform@0.15.1
-``` 
+```
 
 #### Apt-get (Linux)
 ```
@@ -62,7 +65,7 @@ sudo apt-get update
 sudo apt-get install terraform=0.15.1
 ```
 
-Confirm installation with `terraform --version`. 
+Confirm installation with `terraform --version`.
 
 ```sh
 terraform --version
@@ -70,7 +73,7 @@ Terraform v0.15.1
 on linux_amd64
 ```
 
-### 4. Installing Terragrunt 
+### 4. Installing Terragrunt
 
 #### Homebrew (OSX/Linux)
 https://terragrunt.gruntwork.io/docs/getting-started/install/
@@ -78,7 +81,7 @@ https://terragrunt.gruntwork.io/docs/getting-started/install/
 ```
 brew update
 brew install terragrunt
-``` 
+```
 
 Confirm installation with `terragrunt --version`
 ```sh
@@ -87,22 +90,22 @@ terragrunt version v0.32.1
 ```
 
 ## Setting up Incubator environment
-For the incubator environment, one should have their aws credentials, terraform, and terragrunt setup. 
+For the incubator environment, one should have their aws credentials, terraform, and terragrunt setup.
 
 ### 1.) Clone the repo
-Clone the incubator repo from here https://github.com/hackforla/incubator using preferred method. 
+Clone the incubator repo from here https://github.com/hackforla/incubator using preferred method.
 ```sh
 git clone https://github.com/hackforla/incubator
 ```
 
 ### 2.) Obtain the `rds.hcl` file from administrators
-This is a file with sensitive database information. Do **NOT** commit this file to git for the public to view. 
+This is a file with sensitive database information. Do **NOT** commit this file to git for the public to view.
 
 ```
 echo 'incubator/rds.hcl' >> .gitignore
 ```
 
-One will obtain a `rds.hcl` file from administrators, and it will be placed in the `/incubator` directory. 
+One will obtain a `rds.hcl` file from administrators, and it will be placed in the `/incubator` directory.
 
 ### 3.) Set AWS_PROFILE variable
 
@@ -110,10 +113,10 @@ One will obtain a `rds.hcl` file from administrators, and it will be placed in t
 export AWS_PROFILE=<named-profile-used-for-hfla>
 ```
 
-After this one should be able to deploy to the incubator with Terragrunt. 
+After this one should be able to deploy to the incubator with Terragrunt.
 
 
-## Project HCL 
+## Project HCL
 Every project will own their own `project.hcl` file, in their devops 1password vault.
 
 When they want to do deployment with it, the team's ops delegate will share it with the vault "Ops-project hcl files"
@@ -132,7 +135,7 @@ locals {
   // ALB
   aws_managed_dns = false
   host_names      = [""]
-  path_patterns   = ["/*"] 
+  path_patterns   = ["/*"]
 
   // ECS
   application_type = "fullstack"
@@ -141,19 +144,19 @@ locals {
   // RDS (Database)
   postgres_database = {
     // no RDS credentials here
-    // this is only for creating a new db 
+    // this is only for creating a new db
   }
 
   // Container variables
-  container_image   = "035866691871.dkr.ecr.us-west-2.amazonaws.com/civictechjobs-fullstack-stage:latest" 
+  container_image   = "035866691871.dkr.ecr.us-west-2.amazonaws.com/civictechjobs-fullstack-stage:latest"
   desired_count     = 1
-  container_port    = 8000 // should match server used by application 
+  container_port    = 8000 // should match server used by application
   container_memory  = 512
   container_cpu     = 256
   health_check_path = "/"
 
   container_env_vars = {
-    // key : value 
+    // key : value
     // any env variables necessary for the docker container_image
     // RDS info here
   }
@@ -165,11 +168,11 @@ locals {
 ### Setup Incubator Project Directories
 
 Under `/incubator`, select the corresponding environment to deploy to. For example, to deploy a Django application into Hack For LA's AWS account within a `dev` environment, one should create a
-`incubator/project-dev/django-application-example` directory for the codebase. 
+`incubator/project-dev/django-application-example` directory for the codebase.
 
 ### Configure `project.hcl`
 
-`project.hcl` helps provide environmental variables and configuration for the incubator deployed application. This file will have aspects such as the host_names, container settings, and health checks url routes. 
+`project.hcl` helps provide environmental variables and configuration for the incubator deployed application. This file will have aspects such as the host_names, container settings, and health checks url routes.
 
 There should also be a `terragrunt.hcl` within the directory as well, but it doesn't need to be configured. This file will will copy the Terraform configurations specified by the source parameter, along with any files in the
 working directory, into a temporary folder, and execute Terraform commands in that folder.
@@ -182,7 +185,7 @@ terragrunt plan
 terragrunt apply
 ```
 
-After `apply` one can examine AWS ECS console for activity. 
+After `apply` one can examine AWS ECS console for activity.
 
 To remove application from AWS ECS:
 ```console
@@ -222,7 +225,7 @@ locals {
 #### Users
 - [AWS IAM spreadsheet](https://docs.google.com/spreadsheets/d/1m9n-KdT2NqIShYFnPlgmIv8Wjh0L5sGFsm4se3hYBEw/)
 #### Incubator Hosting
-- Documentation can be found in the incubator repository [installation-instructions/documentation](https://github.com/hackforla/incubator/tree/installation-instructions/documentation) directory 
+- Documentation can be found in the incubator repository [installation-instructions/documentation](https://github.com/hackforla/incubator/tree/installation-instructions/documentation) directory
   - Topics
     * Adding-Project.md
     * Deploying-With-Incubator.md
